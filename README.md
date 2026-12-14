@@ -54,24 +54,3 @@ Uninstalling XLabs (**Settings → Apps → XLabs → Uninstall**) leaves `.xlab
 - Its own data folder (`~/.xlabs`), so it runs alongside other apps.
 
 > **Test build:** 0.2.0 signs in with the account site at `http://127.0.0.1:3000`, so it can only sign in on a computer running that site.
-
----
-
-### For maintainers: publishing a release
-
-Each release must carry the installer, its `.blockmap` and `latest.yml`, or installed apps stay on their version.
-
-1. Raise `version` in `package.json` (a published version is never rebuilt).
-2. Build with the account site baked in:
-   ```powershell
-   $env:XLABS_ACCOUNT_ORIGIN = "https://<account-site>"
-   pnpm package:win
-   ```
-3. Check `release\win-unpacked\resources\app-update.yml` names `stringprash/XLabs-releases` and has no `publisherName` (an unsigned build with one rejects every update).
-4. Publish:
-   ```powershell
-   cd release
-   Copy-Item XLabs-<version>-setup.exe XLabs-setup.exe
-   gh release create v<version> --repo stringprash/XLabs-releases --title "XLabs <version>" --latest `
-     XLabs-<version>-setup.exe XLabs-<version>-setup.exe.blockmap latest.yml XLabs-setup.exe
-   ```
